@@ -84,6 +84,15 @@ def task_18(matrix):
     swapped[[0, -1]] = swapped[[-1, 0]]
     view_array(swapped, "РЕЗУЛЬТАТ ЗАДАНИЯ 18 (ОБМЕН 1-Й И ПОСЛЕДНЕЙ СТРОКИ)")
 
+def task_21(matrix):
+    # Считаем сумму по каждому столбцу (axis=0)
+    col_sums = np.sum(matrix, axis=0)
+    max_col_idx = int(np.argmax(col_sums))
+    max_sum = col_sums[max_col_idx]
+    print("\n--- РЕЗУЛЬТАТ ЗАДАНИЯ 21 ---")
+    print(f"Суммы по столбцам: {col_sums}")
+    print(f"Столбец с наибольшей суммой: № {max_col_idx + 1} (индекс [{max_col_idx}]), сумма = {max_sum}")
+
 
 def functions_menu(matrix):
     if matrix is None:
@@ -108,7 +117,7 @@ def functions_menu(matrix):
         elif f_choice == "в":
             task_18(matrix)
         elif f_choice == "г":
-            print("Функция 21 в разработке...")
+            task_21(matrix)
         elif f_choice == "д":
             print("Функция 24 в разработке...")
         elif f_choice == "е":
