@@ -93,6 +93,15 @@ def task_21(matrix):
     print(f"Суммы по столбцам: {col_sums}")
     print(f"Столбец с наибольшей суммой: № {max_col_idx + 1} (индекс [{max_col_idx}]), сумма = {max_sum}")
 
+def task_24(matrix):
+    # Находим координаты (строка, столбец) максимального элемента матрицы
+    max_idx = np.unravel_index(np.argmax(matrix), matrix.shape)
+    row_idx, col_idx = int(max_idx[0]), int(max_idx[1])
+    max_val = matrix[row_idx, col_idx]
+    print("\n--- РЕЗУЛЬТАТ ЗАДАНИЯ 24 ---")
+    print(f"Максимальный элемент: {max_val}")
+    print(f"Позиция (счет с 1): строка {row_idx + 1}, столбец {col_idx + 1}")
+    print(f"Индексы в массиве (счет с 0): [{row_idx}][{col_idx}]")
 
 def functions_menu(matrix):
     if matrix is None:
@@ -119,7 +128,7 @@ def functions_menu(matrix):
         elif f_choice == "г":
             task_21(matrix)
         elif f_choice == "д":
-            print("Функция 24 в разработке...")
+            task_24(matrix)
         elif f_choice == "е":
             break
         else:
