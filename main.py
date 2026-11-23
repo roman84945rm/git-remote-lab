@@ -78,6 +78,12 @@ def task_17(matrix):
     sorted_matrix = np.sort(matrix, axis=0)
     view_array(sorted_matrix, "РЕЗУЛЬТАТ ЗАДАНИЯ 17 (СТОЛБЦЫ ПО ВОЗРАСТАНИЮ)")
 
+def task_18(matrix):
+    # Копируем массив, чтобы не изменять исходный для других задач
+    swapped = matrix.copy()
+    swapped[[0, -1]] = swapped[[-1, 0]]
+    view_array(swapped, "РЕЗУЛЬТАТ ЗАДАНИЯ 18 (ОБМЕН 1-Й И ПОСЛЕДНЕЙ СТРОКИ)")
+
 
 def functions_menu(matrix):
     if matrix is None:
@@ -100,7 +106,7 @@ def functions_menu(matrix):
         elif f_choice == "б":
             task_17(matrix)
         elif f_choice == "в":
-            print("Функция 18 в разработке...")
+            task_18(matrix)
         elif f_choice == "г":
             print("Функция 21 в разработке...")
         elif f_choice == "д":
