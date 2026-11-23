@@ -64,6 +64,16 @@ def view_array(matrix, title="ТЕКУЩИЙ МАССИВ"):
         else:
             print("  ".join(f"{val:5d}" for val in row))
 
+def task_14(matrix):
+    max_abs = np.max(np.abs(matrix))
+    if max_abs == 0:
+        print("Ошибка: все элементы массива равны 0, деление невозможно.")
+        return
+    new_matrix = matrix / max_abs
+    print(f"\nНаибольший по модулю элемент: {max_abs}")
+    view_array(new_matrix, "РЕЗУЛЬТАТ ЗАДАНИЯ 14 (ДЕЛЕНИЕ НА МАКС. ПО МОДУЛЮ)")
+
+
 def functions_menu(matrix):
     if matrix is None:
         print("Ошибка: сначала создайте массив (пункты 1 и 2).")
@@ -81,7 +91,7 @@ def functions_menu(matrix):
         f_choice = input("Выберите пункт (а-е): ").strip().lower()
 
         if f_choice == "а":
-            print("Функция 14 в разработке...")
+            task_14(matrix)
         elif f_choice == "б":
             print("Функция 17 в разработке...")
         elif f_choice == "в":
