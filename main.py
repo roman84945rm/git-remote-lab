@@ -13,6 +13,45 @@ def input_array_size():
         except ValueError:
             print("Ошибка: введите целые числа.")
 
+def create_array_menu(rows, cols):
+    if rows <= 0 or cols <= 0:
+        print("Ошибка: сначала задайте размер массива (пункт 1 главного меню).")
+        return None
+
+    while True:
+        print("\n--- СОЗДАНИЕ МАССИВА ---")
+        print("1. Вручную")
+        print("2. Автоматически (случайные числа от 0 до 100)")
+        print("3. Назад")
+
+        sub_choice = input("Выберите вариант: ")
+
+        if sub_choice == "1":
+            arr = np.zeros((rows, cols), dtype=int)
+            print("Введите элементы массива:")
+            for i in range(rows):
+                for j in range(cols):
+                    while True:
+                        try:
+                            val = int(input(f"Элемент [{i}][{j}]: "))
+                            arr[i, j] = val
+                            break
+                        except ValueError:
+                            print("Ошибка: введите целое число.")
+            print("Массив успешно создан вручную!")
+            return arr
+
+        elif sub_choice == "2":
+            # randint(0, 101) генерирует числа от 0 до 100 включительно
+            arr = np.random.randint(0, 101, size=(rows, cols))
+            print("Массив успешно заполнен случайными числами от 0 до 100!")
+            return arr
+
+        elif sub_choice == "3":
+            return None
+        else:
+            print("Ошибка: введите число от 1 до 3.")
+
 def main():
     rows = 0
     cols = 0
@@ -32,7 +71,9 @@ def main():
             rows, cols = input_array_size()
             matrix = None
         elif choice == "2":
-            print("Раздел в разработке...")
+            new_matrix = create_array_menu(rows, cols)
+            if new_matrix is not None:
+                matrix = new_matrix
         elif choice == "3":
             print("Раздел в разработке...")
         elif choice == "4":
