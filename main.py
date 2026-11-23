@@ -73,6 +73,11 @@ def task_14(matrix):
     print(f"\nНаибольший по модулю элемент: {max_abs}")
     view_array(new_matrix, "РЕЗУЛЬТАТ ЗАДАНИЯ 14 (ДЕЛЕНИЕ НА МАКС. ПО МОДУЛЮ)")
 
+def task_17(matrix):
+    # axis=0 сортирует каждый столбец по возрастанию сверху вниз, не меняя исходную матрицу
+    sorted_matrix = np.sort(matrix, axis=0)
+    view_array(sorted_matrix, "РЕЗУЛЬТАТ ЗАДАНИЯ 17 (СТОЛБЦЫ ПО ВОЗРАСТАНИЮ)")
+
 
 def functions_menu(matrix):
     if matrix is None:
@@ -93,7 +98,7 @@ def functions_menu(matrix):
         if f_choice == "а":
             task_14(matrix)
         elif f_choice == "б":
-            print("Функция 17 в разработке...")
+            task_17(matrix)
         elif f_choice == "в":
             print("Функция 18 в разработке...")
         elif f_choice == "г":
