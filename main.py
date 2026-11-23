@@ -42,7 +42,6 @@ def create_array_menu(rows, cols):
             return arr
 
         elif sub_choice == "2":
-            # randint(0, 101) генерирует числа от 0 до 100 включительно
             arr = np.random.randint(0, 101, size=(rows, cols))
             print("Массив успешно заполнен случайными числами от 0 до 100!")
             return arr
@@ -51,6 +50,50 @@ def create_array_menu(rows, cols):
             return None
         else:
             print("Ошибка: введите число от 1 до 3.")
+
+def view_array(matrix, title="ТЕКУЩИЙ МАССИВ"):
+    if matrix is None:
+        print("Ошибка: массив еще не создан (выполните пункты 1 и 2).")
+        return
+
+    print(f"\n--- {title} ---")
+    for row in matrix:
+        # Форматируем вывод: если числа дробные (после деления в задаче 14) - 2 знака после запятой
+        if np.issubdtype(matrix.dtype, np.floating):
+            print("  ".join(f"{val:7.2f}" for val in row))
+        else:
+            print("  ".join(f"{val:5d}" for val in row))
+
+def functions_menu(matrix):
+    if matrix is None:
+        print("Ошибка: сначала создайте массив (пункты 1 и 2).")
+        return
+
+    while True:
+        print("\n--- ВЫПОЛНЕНИЕ ФУНКЦИЙ (Вариант 13) ---")
+        print("а. (14) Новый массив путем деления всех элементов на наибольший по модулю")
+        print("б. (17) Упорядочить по возрастанию элементы каждого столбца")
+        print("в. (18) Поменять местами первую и последнюю строку")
+        print("г. (21) Найти столбец с наибольшей суммой элементов")
+        print("д. (24) Найти номер строки и столбца максимального элемента")
+        print("е. Назад")
+
+        f_choice = input("Выберите пункт (а-е): ").strip().lower()
+
+        if f_choice == "а":
+            print("Функция 14 в разработке...")
+        elif f_choice == "б":
+            print("Функция 17 в разработке...")
+        elif f_choice == "в":
+            print("Функция 18 в разработке...")
+        elif f_choice == "г":
+            print("Функция 21 в разработке...")
+        elif f_choice == "д":
+            print("Функция 24 в разработке...")
+        elif f_choice == "е":
+            break
+        else:
+            print("Ошибка: введите букву от 'а' до 'е' (на русской раскладке).")
 
 def main():
     rows = 0
@@ -75,9 +118,9 @@ def main():
             if new_matrix is not None:
                 matrix = new_matrix
         elif choice == "3":
-            print("Раздел в разработке...")
+            view_array(matrix)
         elif choice == "4":
-            print("Раздел в разработке...")
+            functions_menu(matrix)
         elif choice == "5":
             print("Завершение работы программы.")
             break
